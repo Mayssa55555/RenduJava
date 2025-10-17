@@ -1,7 +1,6 @@
 package tn.esprit.gestionzoo.main;
 
-import tn.esprit.gestionzoo.entities.Animal;
-import tn.esprit.gestionzoo.entities.Zoo;
+import tn.esprit.gestionzoo.entities.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -46,8 +45,22 @@ public class Main {
             Zoo res = Zoo.comparerZoo(myZoo, other);
             System.out.println("Le zoo avec le plus d'animaux est : " + res.getName() + " (" + res.getAnimalCount() + ")");
 
+            Aquatic aquatic = new Aquatic();
+            Terrestrial terrestrial = new Terrestrial();
+            Dolphin dolphin = new Dolphin();
+            Penguin penguin = new Penguin();
+
+            System.out.println("Instances créées avec succès !");
         } catch (IllegalArgumentException e) {
             System.err.println("Erreur initialisation: " + e.getMessage());
         }
     }
+
+
+
+
+
+
 }
+
+
