@@ -1,15 +1,11 @@
 package tn.esprit.gestionzoo.entities;
 
-/**
- * Classe Animal : attributs privés, validation de l'âge (non négatif).
- */
 public class Animal {
     private String family;
     private String name;
     private int age;
     private boolean isMammal;
 
-    // Constructeur : validation de l'âge
     public Animal(String family, String name, int age, boolean isMammal) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Le nom de l'animal ne doit pas être vide.");
@@ -17,14 +13,12 @@ public class Animal {
         if (age < 0) {
             throw new IllegalArgumentException("L'âge d'un animal ne peut pas être négatif.");
         }
-
         this.family = family;
         this.name = name;
         this.age = age;
         this.isMammal = isMammal;
     }
 
-    // Getters (pas de setters publics pour protéger les attributs)
     public String getFamily() { return family; }
     public String getName() { return name; }
     public int getAge() { return age; }
@@ -39,7 +33,6 @@ public class Animal {
                 isMammal ? "oui" : "non");
     }
 
-    // equals/hashCode basés sur le name (insensible à la casse)
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

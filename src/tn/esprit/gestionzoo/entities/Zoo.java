@@ -1,10 +1,6 @@
 package tn.esprit.gestionzoo.entities;
 
-/**
- * Classe Zoo : tableau d'Animal, compteur et constantes.
- */
 public class Zoo {
-    // Instruction 14 : constante (25 cages maximum)
     public static final int NBR_CAGES = 25;
 
     private Animal[] animals;
@@ -12,103 +8,113 @@ public class Zoo {
     private String city;
     private int animalCount;
 
-    // Constructeur : validation du nom du zoo (non vide)
+    private Aquatic[] aquaticAnimals;
+    private int aquaticCount;
+
     public Zoo(String name, String city) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Le nom du Zoo ne doit pas être vide.");
-        }
+        if (name == null || name.trim().isEmpty())
+            throw new IllegalArgumentException("Le nom du zoo ne doit pas être vide !");
         this.name = name;
         this.city = city;
         this.animals = new Animal[NBR_CAGES];
+        this.aquaticAnimals = new Aquatic[10];
         this.animalCount = 0;
+        this.aquaticCount = 0;
     }
 
-    // Instruction 15 : isZooFull()
     public boolean isZooFull() {
         return animalCount >= NBR_CAGES;
     }
 
-    // Instruction 10 + 17 + 12 : addAnimal utilise isZooFull() et vérifie unicité
     public boolean addAnimal(Animal animal) {
         if (animal == null) return false;
-
-        // Utiliser la méthode isZooFull() (Instruction 17)
         if (isZooFull()) {
-            System.out.println("Impossible d'ajouter " + animal.getName() + " : le zoo est plein.");
+            System.out.println("Zoo plein. Impossible d'ajouter " + animal.getName());
             return false;
         }
-
-        // Interdire doublon (unicité par nom)
         if (searchAnimal(animal) != -1) {
-            System.out.println("Impossible d'ajouter " + animal.getName() + " : animal déjà présent.");
+            System.out.println("Animal déjà présent : " + animal.getName());
             return false;
         }
-
-        // Accéder case par case (compteur non strictement nécessaire pour trouver la case,
-        // mais on l'utilise pour respecter la consigne)
-        for (int i = 0; i < animals.length; i++) {
-            if (animals[i] == null) {
-                animals[i] = animal;
-                animalCount++;
-                return true;
-            }
-        }
-        return false;
+        animals[animalCount++] = animal;
+        return true;
     }
 
-    // Instruction 11 : affichage des animaux
-    public void displayAnimals() {
-        System.out.println("Zoo '" + name + "' (" + city + ") — " + animalCount + "/" + NBR_CAGES + " animaux :");
-        if (animalCount == 0) {
-            System.out.println("  Aucun animal.");
-            return;
-        }
-        for (int i = 0; i < animals.length; i++) {
-            if (animals[i] != null) {
-                System.out.printf("  [%02d] %s%n", i, animals[i].toString());
-            }
-        }
-    }
-
-    // Instruction 11 : recherche par nom -> retourne indice ou -1
     public int searchAnimal(Animal animal) {
         if (animal == null || animal.getName() == null) return -1;
-        String target = animal.getName();
-        for (int i = 0; i < animals.length; i++) {
-            if (animals[i] != null && animals[i].getName().equalsIgnoreCase(target)) {
+        for (int i = 0; i < animalCount; i++) {
+            if (animals[i] != null && animals[i].getName().equalsIgnoreCase(animal.getName())) {
                 return i;
             }
         }
         return -1;
     }
 
-    // Instruction 13 : removeAnimal (supprime et décale)
     public boolean removeAnimal(Animal animal) {
-        int idx = searchAnimal(animal);
-        if (idx == -1) return false;
-
-        for (int i = idx; i < animals.length - 1; i++) {
+        int index = searchAnimal(animal);
+        if (index == -1) return false;
+        for (int i = index; i < animalCount - 1; i++) {
             animals[i] = animals[i + 1];
         }
-        animals[animals.length - 1] = null;
-        animalCount--;
+        animals[--animalCount] = null;
         return true;
     }
 
-    // Instruction 16 : comparerZoo (méthode statique renvoyant le zoo avec le plus d'animaux)
+    public void displayAnimals() {
+        System.out.println("=== Animaux du Zoo '" + name + "' ===");
+        for (int i = 0; i < animalCount; i++) {
+            System.out.println(animals[i]);
+        }
+    }
+
+    public void addAquaticAnimal(Aquatic aquatic) {
+        if (aquatic == null) return;
+        if (aquaticCount >= aquaticAnimals.length) {
+            System.out.println("Capacité aquatique atteinte !");
+            return;
+        }
+        for (int i = 0; i < aquaticCount; i++) {
+            if (aquaticAnimals[i] != null && aquaticAnimals[i].equals(aquatic)) {
+                System.out.println("Aquatic déjà présent : " + aquatic.getName());
+                return;
+            }
+        }
+        aquaticAnimals[aquaticCount++] = aquatic;
+        addAnimal(aquatic);
+    }
+
+    public void swimAllAquatics() {
+        System.out.println("=== swimAllAquatics ===");
+        for (int i = 0; i < aquaticCount; i++) {
+            if (aquaticAnimals[i] != null) aquaticAnimals[i].swim();
+        }
+    }
+
+    public float maxPenguinSwimmingDepth() {
+        float max = -1f;
+        for (int i = 0; i < aquaticCount; i++) {
+            Aquatic a = aquaticAnimals[i];
+            if (a instanceof Penguin) {
+                Penguin p = (Penguin) a;
+                if (p.getSwimmingDepth() > max) max = p.getSwimmingDepth();
+            }
+        }
+        return max;
+    }
+
+    public void displayNumberOfAquaticsByType() {
+        int dolphins = 0, penguins = 0, others = 0;
+        for (int i = 0; i < aquaticCount; i++) {
+            if (aquaticAnimals[i] instanceof Dolphin) dolphins++;
+            else if (aquaticAnimals[i] instanceof Penguin) penguins++;
+            else others++;
+        }
+        System.out.println("Dolphins: " + dolphins + " | Penguins: " + penguins + " | Others: " + others);
+    }
+
     public static Zoo comparerZoo(Zoo z1, Zoo z2) {
         if (z1 == null) return z2;
         if (z2 == null) return z1;
         return z1.animalCount >= z2.animalCount ? z1 : z2;
-    }
-
-    // Getters
-    public String getName() { return name; }
-    public String getCity() { return city; }
-    public int getAnimalCount() { return animalCount; }
-
-    @Override
-    public String toString() {
-        return String.format("Zoo '%s' (%s) — animaux=%d", name, city, animalCount);
     }
 }
