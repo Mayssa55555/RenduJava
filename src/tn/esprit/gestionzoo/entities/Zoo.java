@@ -1,7 +1,7 @@
 package tn.esprit.gestionzoo.entities;
 
 public class Zoo {
-    public static final int NBR_CAGES = 25;
+    public static final int NBR_CAGES = 3; // set 3 for testing
 
     private Animal[] animals;
     private String name;
@@ -22,22 +22,21 @@ public class Zoo {
         this.aquaticCount = 0;
     }
 
-    public boolean isZooFull() {
-        return animalCount >= NBR_CAGES;
-    }
+    public int getAnimalCount() { return animalCount; }
 
-    public boolean addAnimal(Animal animal) {
-        if (animal == null) return false;
+    public boolean isZooFull() { return animalCount >= NBR_CAGES; }
+
+    public void addAnimal(Animal animal) throws ZooFullException {
+        if (animal == null) return;
         if (isZooFull()) {
-            System.out.println("Zoo plein. Impossible d'ajouter " + animal.getName());
-            return false;
+            throw new ZooFullException("Impossible d'ajouter " + animal.getName() + " : le zoo est plein !");
         }
         if (searchAnimal(animal) != -1) {
             System.out.println("Animal déjà présent : " + animal.getName());
-            return false;
+            return;
         }
         animals[animalCount++] = animal;
-        return true;
+        System.out.println(animal.getName() + " ajouté avec succès !");
     }
 
     public int searchAnimal(Animal animal) {
@@ -67,7 +66,7 @@ public class Zoo {
         }
     }
 
-    public void addAquaticAnimal(Aquatic aquatic) {
+    public void addAquaticAnimal(Aquatic aquatic) throws ZooFullException {
         if (aquatic == null) return;
         if (aquaticCount >= aquaticAnimals.length) {
             System.out.println("Capacité aquatique atteinte !");
@@ -103,18 +102,11 @@ public class Zoo {
     }
 
     public void displayNumberOfAquaticsByType() {
-        int dolphins = 0, penguins = 0, others = 0;
+        int dolphins = 0, penguins = 0;
         for (int i = 0; i < aquaticCount; i++) {
             if (aquaticAnimals[i] instanceof Dolphin) dolphins++;
             else if (aquaticAnimals[i] instanceof Penguin) penguins++;
-            else others++;
         }
-        System.out.println("Dolphins: " + dolphins + " | Penguins: " + penguins + " | Others: " + others);
-    }
-
-    public static Zoo comparerZoo(Zoo z1, Zoo z2) {
-        if (z1 == null) return z2;
-        if (z2 == null) return z1;
-        return z1.animalCount >= z2.animalCount ? z1 : z2;
+        System.out.println("Dolphins: " + dolphins + " | Penguins: " + penguins);
     }
 }

@@ -6,12 +6,12 @@ public class Animal {
     private int age;
     private boolean isMammal;
 
-    public Animal(String family, String name, int age, boolean isMammal) {
+    public Animal(String family, String name, int age, boolean isMammal) throws InvalidAgeException {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Le nom de l'animal ne doit pas être vide.");
         }
         if (age < 0) {
-            throw new IllegalArgumentException("L'âge d'un animal ne peut pas être négatif.");
+            throw new InvalidAgeException("L'âge d'un animal ne peut pas être négatif !");
         }
         this.family = family;
         this.name = name;

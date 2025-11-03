@@ -3,7 +3,7 @@ package tn.esprit.gestionzoo.entities;
 public abstract class Aquatic extends Animal {
     protected String habitat;
 
-    public Aquatic(String family, String name, int age, boolean isMammal, String habitat) {
+    public Aquatic(String family, String name, int age, boolean isMammal, String habitat) throws InvalidAgeException {
         super(family, name, age, isMammal);
         if (habitat == null || habitat.trim().isEmpty()) habitat = "Unknown";
         this.habitat = habitat;
@@ -11,7 +11,6 @@ public abstract class Aquatic extends Animal {
 
     public String getHabitat() { return habitat; }
 
-    // Méthode abstraite : doit être redéfinie dans les sous-classes
     public abstract void swim();
 
     @Override
